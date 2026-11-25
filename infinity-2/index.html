@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Успеваем до 2 декабря? — Infinity × 2ГИС</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тёплый, игривый, но с дедлайном — продолжение «Миссии», новогодняя глава
+   IDEA: новогодняя ночь и куранты — время до оплаты тикает, а ёлку наряжаем проектами
+   PICTURE: большая ёлка, на которую «вешаются» выбранные проекты Infinity; таймер-куранты
+   COLOUR and TYPE: ночной синий фон, хвойный зелёный, золото, красный акцент; Unbounded + Manrope
+   LAYOUT: экраны-шаги: таймер → чат → ёлка + список → решение → «Успели!» */
+:root{color-scheme:dark;
+  --night:#07102a;--night2:#0d1d47;--pine:#0f5a3c;--pine2:#0b4430;--gold:#ffcc4d;--gold2:#ffa62b;
+  --red:#ff3b4e;--snow:#f4f8ff;--muted:#a9b6d6;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%;background:var(--night);color:var(--snow);font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{background:radial-gradient(120% 70% at 50% 0%,#1b2f6b 0%,transparent 60%),radial-gradient(90% 60% at 50% 110%,#123a5a 0%,transparent 60%),var(--night)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.display{font-family:Unbounded,Impact,sans-serif;font-weight:800;letter-spacing:-.01em}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0;width:100%;height:100%}
+.screen{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;display:none;z-index:1}
+.screen.active{display:block;animation:screenIn .7s var(--ease) backwards}
+@keyframes screenIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.cta{margin-top:24px;padding:17px 30px;border-radius:16px;font-family:Unbounded;font-weight:800;font-size:17px;color:#2a1400;
+  background:linear-gradient(90deg,var(--gold),var(--gold2));box-shadow:0 10px 34px rgba(255,166,43,.35);transition:transform .16s var(--ease),opacity .3s,filter .2s;min-height:52px}
+.cta:active{transform:scale(.97)}
+.cta[disabled]{opacity:.35;filter:grayscale(.6);cursor:not-allowed}
+.hidden{opacity:0;pointer-events:none}
+
+/* BOOT */
+.boot{min-height:100%;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 18px 50px;max-width:720px;margin:0 auto}
+.tag{font-size:13px;font-weight:800;color:var(--muted)}
+.tag b{color:var(--gold)}
+.garland{display:flex;gap:clamp(10px,3vw,22px);margin:18px 0 6px}
+.garland i{width:12px;height:16px;border-radius:50% 50% 45% 45%;animation:tw 1.6s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35;filter:none}}
+h1.big{font-size:clamp(46px,13vw,104px);line-height:.95;margin:10px 0 8px;
+  background:linear-gradient(180deg,#fff 0%,#ffe9a8 45%,var(--gold2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 22px rgba(255,166,43,.3));text-wrap:balance}
+.lead{font-size:clamp(16px,4.2vw,19px);font-weight:600;max-width:480px;line-height:1.45}
+.lead span{color:var(--gold)}
+.clock{display:flex;gap:clamp(6px,2vw,12px);margin:28px 0 8px}
+.cell{width:clamp(64px,19vw,104px);padding:12px 0 10px;border-radius:18px;background:linear-gradient(180deg,#132a63,#0a173b);border:1.5px solid rgba(255,204,77,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 30px rgba(0,0,0,.35)}
+.cell b{display:block;font-family:Unbounded;font-weight:800;font-size:clamp(28px,8vw,48px);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.cell small{display:block;margin-top:6px;font-size:13px;color:var(--muted);font-weight:600}
+.dl{font-size:15px;color:var(--muted);margin-top:6px}
+.dl b{color:var(--snow)}
+.steps-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px;width:100%;max-width:560px}
+.steps-mini div{padding:12px 10px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:13px;line-height:1.35;color:var(--muted)}
+.steps-mini b{display:block;color:var(--snow);font-size:15px;margin-bottom:2px}
+.steps-mini div:nth-child(1) b{color:#7ee0b0}.steps-mini div:nth-child(2) b{color:var(--gold)}.steps-mini div:nth-child(3) b{color:#ff8a96}
+
+/* ROAD */
+.wrap{max-width:880px;margin:0 auto;padding:28px 16px 120px}
+.h2{font-size:clamp(26px,6vw,40px);line-height:1.08;text-wrap:balance}
+.h2 span{color:var(--gold)}
+.sub{margin-top:10px;color:var(--muted);font-size:16px;line-height:1.5;max-width:600px}
+.sub b{color:#fff}
+.road{margin:18px -16px 6px;position:relative}
+.road svg{width:100%;height:auto;display:block}
+.st circle.base{fill:#132a63;stroke:rgba(255,255,255,.35);stroke-width:2;transition:fill .35s,stroke .35s}
+.st text{fill:#fff;font:800 14px Manrope,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.st.lit circle.base{fill:var(--gold);stroke:#fff3c4;filter:url(#glow2)}
+.st.lit text{fill:#2a1400}
+.st{cursor:pointer}
+#sleigh{transition:transform 1s var(--ease)}
+.stations{display:grid;gap:8px;margin-top:10px}
+.stn{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.045);border:1.5px solid rgba(255,255,255,.09);min-height:56px;transition:background .25s,border-color .25s}
+.stn .n{width:30px;height:30px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:#132a63;border:1.5px solid rgba(255,255,255,.3)}
+.stn b{display:block;font-size:16px}
+.stn small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.stn.on{border-color:rgba(255,204,77,.7);background:linear-gradient(90deg,rgba(255,204,77,.14),rgba(255,204,77,.03))}
+.stn.on .n{background:var(--gold);color:#2a1400;border-color:var(--gold)}
+.reply{margin-top:14px;padding:14px 16px;border-radius:18px;background:#132654;border:1px solid rgba(126,224,176,.35);font-size:16px;line-height:1.45;min-height:56px;transition:opacity .3s}
+.reply:empty{display:none}
+.reply::before{content:"Сағымжан: ";font-weight:800;color:#7ee0b0}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(7,16,42,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:center;gap:10px}
+.dock .cta{margin:0;width:100%;max-width:420px;padding:14px 22px;font-size:16px;box-shadow:none}
+.ghost{padding:12px 16px;border-radius:14px;border:1.5px solid rgba(255,255,255,.25);font-weight:800;min-height:48px;white-space:nowrap}
+
+/* GIFTS */
+.gifts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+@media(min-width:720px){.gifts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gift{display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 12px 14px;border-radius:20px;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.09);transition:border-color .25s,background .25s,transform .18s var(--ease)}
+.gift:active{transform:scale(.97)}
+.box{position:relative;width:74px;height:66px;margin:10px 0 12px}
+.box .bd{position:absolute;left:6px;right:6px;bottom:0;height:46px;border-radius:6px;background:var(--c);box-shadow:inset -8px -6px 0 rgba(0,0,0,.18)}
+.box .bd::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:10px;transform:translateX(-50%);background:var(--rb)}
+.box .lid{position:absolute;left:0;right:0;top:8px;height:16px;border-radius:5px;background:var(--c);filter:brightness(1.12);box-shadow:inset 0 -4px 0 rgba(0,0,0,.15);transform-origin:12% 100%;transition:transform .5s var(--ease)}
+.box .lid::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:10px;transform:translateX(-50%);background:var(--rb)}
+.box .bow{position:absolute;left:50%;top:-4px;width:30px;height:14px;transform:translateX(-50%);transition:transform .5s var(--ease)}
+.box .bow::before,.box .bow::after{content:"";position:absolute;top:0;width:15px;height:13px;border:4px solid var(--rb);border-radius:50% 50% 10% 50%}
+.box .bow::before{left:-1px;transform:rotate(-20deg)}.box .bow::after{right:-1px;transform:rotate(20deg) scaleX(-1)}
+.box .tick{position:absolute;left:50%;top:18px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:#fff;display:grid;place-items:center;opacity:0;transform:scale(.4);transition:all .35s var(--ease) .1s}
+.box .tick svg{width:18px;height:18px}
+.gift.on{border-color:rgba(255,204,77,.75);background:rgba(255,204,77,.08)}
+.gift.on .lid{transform:translateY(-14px) rotate(-24deg)}
+.gift.on .bow{transform:translate(-80%,-18px) rotate(-24deg)}
+.gift.on .tick{opacity:1;transform:none}
+.gift b{font-size:15px;line-height:1.25}
+.gift small{display:block;margin-top:5px;color:var(--muted);font-size:13px;line-height:1.35}
+.gift .tagx{margin-top:8px;font-size:13px;font-weight:800;color:#7ee0b0;min-height:18px}
+
+/* CARD */
+.c-wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 18px 50px;max-width:560px;margin:0 auto;position:relative;z-index:2}
+.card{width:100%;border-radius:24px;padding:22px 20px;background:linear-gradient(180deg,#132a63,#0b1a44);border:1.5px solid rgba(255,204,77,.35);box-shadow:0 30px 70px rgba(0,0,0,.45);text-align:left}
+.card h2{font-size:clamp(26px,6.5vw,36px);line-height:1.1;text-align:center;color:var(--gold)}
+.card .hi{text-align:center;color:var(--muted);margin:8px 0 14px;font-size:15px;line-height:1.45}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.08);font-size:15px}
+.row span{color:var(--muted);flex-shrink:0}
+.row b{text-align:right}
+label.cm{display:block;margin-top:14px;font-size:14px;color:var(--muted);font-weight:600}
+textarea{width:100%;margin-top:6px;min-height:76px;padding:12px;border-radius:14px;border:1.5px solid rgba(255,255,255,.18);background:rgba(7,16,42,.6);color:var(--snow);font:16px/1.4 Manrope,sans-serif;resize:vertical}
+textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.wa{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:16px;padding:17px 20px;border-radius:16px;background:#25d366;color:#05210f;text-decoration:none;font-family:Unbounded;font-weight:800;font-size:15px;box-shadow:0 12px 36px rgba(37,211,102,.3)}
+.wa svg{width:22px;height:22px}
+.alt{margin-top:12px;font-size:14px;color:#dfe6fb;text-align:center}
+.alt button{text-decoration:underline;font-weight:800}
+.back{margin-top:16px;font-size:14px;opacity:.75;text-decoration:underline}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:1;width:100%;height:100%}
+@media(max-width:420px){.steps-mini{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<!-- BOOT -->
+<section class="screen active" id="boot">
+  <div class="boot">
+    <div class="tag">2ГИС <b>×</b> INFINITY ECO PARK · глава 2</div>
+    <div class="garland" id="garland" aria-hidden="true"></div>
+    <h1 class="big display">Успеваем?</h1>
+    <p class="lead">Айсулу, до Нового года ещё есть время, а вот <span>до оплаты осталось вот столько</span></p>
+    <div class="clock" id="clock" aria-live="polite">
+      <div class="cell"><b id="cD">0</b><small>дней</small></div>
+      <div class="cell"><b id="cH">00</b><small>часов</small></div>
+      <div class="cell"><b id="cM">00</b><small>минут</small></div>
+      <div class="cell"><b id="cS">00</b><small>секунд</small></div>
+    </div>
+    <p class="dl" id="dlText"></p>
+    <div class="steps-mini">
+      <div><b id="friLabel">До пятницы</b>утверждаем хоть что-то</div>
+      <div><b>До 2 декабря</b>оплата</div>
+      <div><b>Весь декабрь</b>Infinity в рекламе 2ГИС</div>
+    </div>
+    <button class="cta" id="startBtn">Проверить, успеваем ли →</button>
+  </div>
+</section>
+
+<!-- ROAD -->
+<section class="screen" id="road">
+  <div class="wrap">
+    <h2 class="h2 display">Где сейчас <span>наше согласование?</span></h2>
+    <p class="sub">Знаю, что ты всё уже отправила и вопрос у руководства. Спасибо, что двигаешь 🙏 Отметь, где сейчас наши сани, а я подстроюсь и помогу.</p>
+    <div class="road">
+      <svg viewBox="0 0 600 210" role="img" aria-label="Дорога согласования: пять остановок до запуска рекламы">
+        <defs>
+          <filter id="glow2" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf2ff"/><stop offset="1" stop-color="#9fb4dd"/></linearGradient>
+          <g id="fir"><polygon points="0,-34 13,-10 -13,-10" fill="#0f5a3c"/><polygon points="0,-24 17,4 -17,4" fill="#0b4430"/><rect x="-3" y="4" width="6" height="7" fill="#5a3418"/></g>
+        </defs>
+        <path d="M0 120 C90 92 170 112 260 100 S430 80 600 104 V210 H0Z" fill="url(#hill)" opacity=".28"/>
+        <path d="M0 150 C110 128 200 160 320 140 S500 120 600 136 V210 H0Z" fill="url(#hill)"/>
+        <use href="#fir" x="40" y="138"/><use href="#fir" x="210" y="146" transform="translate(210 146) scale(.8) translate(-210 -146)"/>
+        <use href="#fir" x="400" y="128"/><use href="#fir" x="560" y="128" transform="translate(560 128) scale(.85) translate(-560 -128)"/>
+        <path id="roadPath" d="M28 188 C120 160 190 196 300 176 S480 150 576 168" fill="none" stroke="#c9d6f0" stroke-width="20" stroke-linecap="round"/>
+        <path d="M28 188 C120 160 190 196 300 176 S480 150 576 168" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="8 10" opacity=".9"/>
+        <g id="stMarks"></g>
+        <g id="sleigh">
+          <g transform="translate(0 -26)">
+            <rect x="-6" y="-24" width="16" height="13" rx="2" fill="#7ee0b0"/><rect x="0" y="-24" width="4" height="13" fill="#ffcc4d"/>
+            <circle cx="-10" cy="-12" r="10" fill="#8a5a2b"/>
+            <path d="M-24 -6 H10 Q20 -6 22 -18 H27 Q25 6 10 6 H-24Z" fill="#ff3b4e"/>
+            <path d="M-27 12 H14 Q24 12 26 4" fill="none" stroke="#ffcc4d" stroke-width="3" stroke-linecap="round"/>
+            <path d="M-18 6 V12 M4 6 V12" stroke="#ffcc4d" stroke-width="3"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="stations" id="stations"></div>
+    <p class="reply" id="reply"></p>
+  </div>
+  <div class="dock"><button class="ghost" id="backBoot">Назад</button><button class="cta" id="toGifts" disabled>Отметь, где мы</button></div>
+</section>
+
+<!-- GIFTS -->
+<section class="screen" id="giftsScr">
+  <div class="wrap">
+    <h2 class="h2 display">Чем <span>тебе помочь?</span></h2>
+    <p class="sub">Открой подарки, которые облегчат согласование. Можно ни одного: тогда просто держим связь.</p>
+    <div class="gifts" id="gifts"></div>
+  </div>
+  <div class="dock"><button class="ghost" id="backRoad">Назад</button><button class="cta" id="toCard">Готово →</button></div>
+</section>
+
+<!-- CARD -->
+<section class="screen" id="cardScr">
+  <canvas id="confetti"></canvas>
+  <div class="c-wrap">
+    <div class="card">
+      <h2 class="display" id="cardTitle">С наступающим!</h2>
+      <p class="hi" id="cardHi"></p>
+      <div id="rows"></div>
+      <label class="cm" for="comment">Хочешь, добавь пару слов</label>
+      <textarea id="comment" placeholder="Например: руководство ответит в четверг"></textarea>
+      <a class="wa" id="waLink" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+        Отправить Сағымжану
+      </a>
+      <p class="alt">WhatsApp: +7 777 482 28 93 · <button id="copyBtn">скопировать текст</button></p>
+    </div>
+    <button class="back" id="restart">изменить ответ</button>
+  </div>
+</section>
+
+<script>
+{
+/* ===== Настройки: правьте здесь ===== */
+const PHONE = "77774822893";
+const NAME = "Айсулу";
+const STATIONS = [
+  {t:"Отправлено руководству", s:"ждём ответа",            r:"Отлично, свою часть ты уже сделала. Если ответа долго нет, подготовлю короткую выжимку, чтобы им было проще решить.", help:["brief"]},
+  {t:"Обсуждают, есть вопросы", s:"сомнения по сумме или проектам", r:"Вопросы — это нормально. Могу ответить на них сам: письмом или на короткой встрече.", help:["meet","brief"]},
+  {t:"Почти да",               s:"осталось определиться с объёмом", r:"Если всё сразу тяжело согласовать, можно начать с 1–3 проектов. К праздникам успеем, остальное добавим позже.", help:["part"]},
+  {t:"Согласовано",            s:"нужен счёт",               r:"Супер! Подготовлю счёт сразу, чтобы оплата до 2 декабря прошла спокойно.", help:["invoice"]},
+  {t:"Оплачено",               s:"можно запускать",          r:"Ура! Запускаю, и праздники Infinity встречает в 2ГИС 🎉", help:[]}
+];
+const HELP = [
+  {id:"brief",   t:"Выжимка для руководства", s:"одна страница: что, сколько и зачем к праздникам", c:"#ff3b4e", rb:"#ffcc4d"},
+  {id:"meet",    t:"Встреча или звонок",       s:"объясню всё лично тому, кто принимает решение",    c:"#2f7de1", rb:"#f4f8ff"},
+  {id:"part",    t:"Начать с части",           s:"1–3 проекта сейчас, остальные — после праздников",  c:"#1d8a5b", rb:"#ff3b4e"},
+  {id:"invoice", t:"Счёт заранее",             s:"чтобы оплата заняла один день, а не неделю",        c:"#ffcc4d", rb:"#ff3b4e"},
+  {id:"numbers", t:"Цифры по проектам",        s:"что люди ищут в 2ГИС по вашим проектам",            c:"#b86bff", rb:"#ffcc4d"},
+  {id:"ok",      t:"Всё под контролем",        s:"помощь не нужна, просто держу в курсе",             c:"#6b7aa8", rb:"#f4f8ff"}
+];
+/* ==================================== */
+
+const $ = s => document.querySelector(s);
+const colors = ["#ffcc4d","#ff3b4e","#7ee0b0","#6fb6ff","#ff9ad1"];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function show(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active")); const el=$("#"+id); el.classList.add("active"); el.scrollTop=0; }
+const fmt = d => d.toLocaleDateString("ru-RU",{day:"numeric",month:"long"});
+
+/* дедлайны */
+const now0=new Date();
+const PAY=new Date(now0.getFullYear(),11,2,23,59,59);
+const fri=new Date(now0); fri.setDate(now0.getDate()+((5-now0.getDay()+7)%7)); fri.setHours(23,59,59,0);
+$("#friLabel").textContent="До "+fmt(fri);
+function daysLeft(){ return Math.max(0,Math.ceil((PAY-new Date())/864e5)); }
+function dword(n){ const a=n%10,b=n%100; if(a===1&&b!==11) return "день"; if(a>=2&&a<=4&&(b<10||b>=20)) return "дня"; return "дней"; }
+
+/* гирлянда */
+$("#garland").innerHTML=Array.from({length:9},(_,i)=>`<i style="background:${colors[i%5]};box-shadow:0 0 12px ${colors[i%5]};animation-delay:${(i*0.18).toFixed(2)}s"></i>`).join("");
+
+/* таймер */
+function tick(){
+  const ms=PAY-new Date();
+  if(ms<=0){ ["#cD","#cH","#cM","#cS"].forEach(s=>$(s).textContent="0"); $("#dlText").innerHTML="Дедлайн прошёл, но запуститься к праздникам ещё можно. <b>Напиши, найдём вариант.</b>"; return; }
+  const s=Math.floor(ms/1000);
+  $("#cD").textContent=Math.floor(s/86400);
+  $("#cH").textContent=String(Math.floor(s%86400/3600)).padStart(2,"0");
+  $("#cM").textContent=String(Math.floor(s%3600/60)).padStart(2,"0");
+  $("#cS").textContent=String(s%60).padStart(2,"0");
+  $("#dlText").innerHTML=`Утвердить — <b>до пятницы, ${fmt(fri)}</b>. Оплатить — <b>до 2 декабря</b>.`;
+}
+tick(); setInterval(tick,1000);
+$("#startBtn").textContent="Где мы сейчас? →";
+$("#startBtn").onclick=()=>{ show("road"); placeSleigh(); };
+
+/* дорога */
+const road=$("#roadPath"), L=road.getTotalLength();
+const FR=[.04,.27,.5,.73,.96];
+const pts=FR.map(f=>road.getPointAtLength(f*L));
+$("#stMarks").innerHTML=pts.map((p,i)=>`<g class="st" data-i="${i}"><circle class="base" cx="${p.x.toFixed(1)}" cy="${(p.y-4).toFixed(1)}" r="13"/><text x="${p.x.toFixed(1)}" y="${(p.y-4).toFixed(1)}">${i+1}</text></g>`).join("");
+$("#stations").innerHTML=STATIONS.map((s,i)=>`<button class="stn" data-i="${i}"><span class="n">${i+1}</span><span><b>${s.t}</b><small>${s.s}</small></span></button>`).join("");
+let stage=-1;
+document.querySelectorAll(".st,.stn").forEach(el=>el.onclick=()=>setStage(+el.dataset.i));
+function placeSleigh(){
+  const p = stage<0 ? road.getPointAtLength(0) : pts[stage];
+  $("#sleigh").style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`;
+}
+const help=new Set();
+function setStage(i){
+  stage=i;
+  document.querySelectorAll(".st").forEach(g=>g.classList.toggle("lit",+g.dataset.i<=i));
+  document.querySelectorAll(".stn").forEach(b=>b.classList.toggle("on",+b.dataset.i===i));
+  $("#reply").textContent=STATIONS[i].r;
+  placeSleigh();
+  help.clear(); STATIONS[i].help.forEach(h=>help.add(h)); renderGifts();
+  const done=i===STATIONS.length-1;
+  $("#toGifts").disabled=false;
+  $("#toGifts").textContent=done?"К открытке →":"Дальше →";
+}
+$("#backBoot").onclick=()=>show("boot");
+$("#toGifts").onclick=()=>{ if(stage<0) return; if(stage===STATIONS.length-1){ help.clear(); openCard(); } else show("giftsScr"); };
+
+/* подарки */
+$("#gifts").innerHTML=HELP.map(h=>`<button class="gift" data-id="${h.id}" style="--c:${h.c};--rb:${h.rb}">
+  <span class="box" aria-hidden="true"><span class="bd"></span><span class="lid"></span><span class="bow"></span>
+  <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#1b7a52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+  <b>${h.t}</b><small>${h.s}</small><span class="tagx"></span></button>`).join("");
+document.querySelectorAll(".gift").forEach(g=>g.onclick=()=>{
+  const id=g.dataset.id;
+  if(id==="ok"){ const was=help.has("ok"); help.clear(); if(!was) help.add("ok"); }
+  else { help.delete("ok"); help.has(id)?help.delete(id):help.add(id); }
+  renderGifts();
+});
+function renderGifts(){
+  const sug=stage>=0?STATIONS[stage].help:[];
+  document.querySelectorAll(".gift").forEach(g=>{ const id=g.dataset.id; g.classList.toggle("on",help.has(id)); g.setAttribute("aria-pressed",help.has(id));
+    g.querySelector(".tagx").textContent = sug.includes(id) ? "советую на этом этапе" : ""; });
+}
+$("#backRoad").onclick=()=>show("road");
+$("#toCard").onclick=openCard;
+
+/* открытка */
+function helpList(){ return HELP.filter(h=>help.has(h.id)&&h.id!=="ok"); }
+function message(){
+  const st=STATIONS[stage], hl=helpList(), cm=$("#comment").value.trim();
+  let m=`Сағымжан, привет! По Infinity: ${st.t.toLowerCase()}${stage===STATIONS.length-1?" ✅":""}.`;
+  if(stage<STATIONS.length-1) m += hl.length ? `\nБыло бы полезно:\n• ${hl.map(h=>h.t).join("\n• ")}` : `\nПомощь пока не нужна, держу в курсе.`;
+  if(cm) m+=`\n\n${cm}`;
+  return m;
+}
+function openCard(){
+  const done=stage===STATIONS.length-1, d=daysLeft(), hl=helpList();
+  $("#cardTitle").textContent = done ? "Ура, запускаем!" : `С наступающим, ${NAME}!`;
+  $("#cardHi").textContent = done ? "Спасибо, что провела это через согласование. Дальше всё на мне." : "Спасибо, что двигаешь вопрос. Отправь мне статус, и я сразу сделаю свою часть.";
+  const rows=[["Где мы",STATIONS[stage].t]];
+  if(!done){
+    rows.push(["Чем помогу", hl.length ? hl.map(h=>h.t).join(", ") : "держим связь"]);
+    rows.push(["Оплата", d>0 ? `до 2 декабря · ${d} ${dword(d)}` : "дедлайн прошёл, найдём вариант"]);
+  } else rows.push(["Дальше","запуск рекламы в 2ГИС"]);
+  $("#rows").innerHTML=rows.map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("");
+  updateWa(); show("cardScr"); if(done) confetti(); $("#copyBtn").textContent="скопировать текст";
+}
+function updateWa(){ $("#waLink").href=`https://wa.me/${PHONE}?text=${encodeURIComponent(message())}`; }
+$("#comment").addEventListener("input",updateWa);
+$("#copyBtn").onclick=async()=>{ try{ await navigator.clipboard.writeText(message()); $("#copyBtn").textContent="скопировано ✓"; }catch(e){ $("#copyBtn").textContent="не получилось — напиши в WhatsApp"; } };
+$("#restart").onclick=()=>show("road");
+
+/* снег */
+(function(){
+  const c=$("#snow"), x=c.getContext("2d"); let W,H,F;
+  function size(){ W=innerWidth; H=innerHeight; c.width=W*devicePixelRatio; c.height=H*devicePixelRatio; x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+    F=Array.from({length:Math.round(W/9)},()=>({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*2.2,v:.3+Math.random()*.9,d:Math.random()*6})); }
+  size(); addEventListener("resize",size);
+  function draw(){ x.clearRect(0,0,W,H); x.fillStyle="rgba(255,255,255,.75)"; F.forEach(f=>{ x.beginPath(); x.arc(f.x,f.y,f.r,0,7); x.fill(); }); }
+  if(reduce){ draw(); return; }
+  (function loop(t){ F.forEach(f=>{ f.y+=f.v; f.x+=Math.sin(t/1600+f.d)*.35; if(f.y>H+4){f.y=-4;f.x=Math.random()*W;} }); draw(); requestAnimationFrame(loop); })(0);
+})();
+
+/* конфетти */
+function confetti(){
+  const c=$("#confetti"), x=c.getContext("2d"); c.width=innerWidth*devicePixelRatio; c.height=innerHeight*devicePixelRatio; x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  if(reduce) return;
+  const P=Array.from({length:150},()=>({x:Math.random()*innerWidth,y:-20-Math.random()*innerHeight*.6,w:6+Math.random()*7,h:8+Math.random()*10,vy:2+Math.random()*3.5,vx:-1.5+Math.random()*3,r:Math.random()*6,vr:-.15+Math.random()*.3,c:colors[Math.floor(Math.random()*5)]}));
+  const end=performance.now()+4200;
+  (function f(t){ x.clearRect(0,0,innerWidth,innerHeight);
+    P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();});
+    if(t<end) requestAnimationFrame(f); else x.clearRect(0,0,innerWidth,innerHeight); })(performance.now());
+}
+}
+</script>
+</body>
+</html>
