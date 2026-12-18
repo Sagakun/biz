@@ -114,6 +114,7 @@ h1 em{font-style:normal;color:var(--gold)}
 <script>
 (function(){
   var P='77014424108', BASE="Здравствуйте! Мне должны по договору.", K1="Сумма долга", K2="Также интересует";
+  var CODE=(new URLSearchParams(location.search).get('c')||'').replace(/[^a-z0-9]/gi,'').slice(0,6).toUpperCase();
   var s=document.querySelector('[data-single]'), m=document.querySelector('[data-multi]'), a=document.getElementById('cta');
   function val(box){return [].slice.call(box.querySelectorAll('.chip[aria-pressed="true"]')).map(function(b){return b.dataset.v})}
   function upd(){
@@ -121,6 +122,7 @@ h1 em{font-style:normal;color:var(--gold)}
     if(v1.length) t+='\n'+K1+': '+v1[0]+'.';
     if(v2.length) t+='\n'+K2+': '+v2.join(', ').toLowerCase()+'.';
     t+='\nХочу консультацию юриста.';
+    if(CODE) t+='\n(код '+CODE+')';
     a.href='https://wa.me/'+P+'?text='+encodeURIComponent(t);
   }
   s.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;

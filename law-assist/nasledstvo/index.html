@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Дом или квартира по наследству? | Law Assist</title>
-<meta name="description" content="Юрист разберёт документы и скажет, как оформить наследство, даже если срок прошёл.">
+<meta name="description" content="Юрист разберёт документы и скажет, как оформить наследство и что делать, если срок прошёл.">
 <meta property="og:title" content="Дом или квартира по наследству? | Law Assist">
-<meta property="og:description" content="Юрист разберёт документы и скажет, как оформить наследство, даже если срок прошёл.">
+<meta property="og:description" content="Юрист разберёт документы и скажет, как оформить наследство и что делать, если срок прошёл.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#16202C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316202C'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='34' font-weight='700' text-anchor='middle' fill='%23E8BC62'%3EL%3C/text%3E%3C/svg%3E">
@@ -86,7 +86,7 @@ h1 em{font-style:normal;color:var(--gold)}
 <main class="wrap">
 <div class="top in" style="--i:0"><span class="logo">LAW ASSIST</span><span>Работаем по всему Казахстану</span></div>
 <h1 class="in" style="--i:1">Дом или квартира <em>по наследству?</em></h1>
-<p class="sub in" style="--i:2">Юрист разберёт документы и скажет, как оформить наследство, даже если срок прошёл.</p>
+<p class="sub in" style="--i:2">Юрист разберёт документы и скажет, как оформить наследство и что делать, если срок прошёл.</p>
 <div class="q in" style="--i:3" data-single>
   <div class="q-t">Сколько времени прошло</div>
   <div class="chips">
@@ -114,6 +114,7 @@ h1 em{font-style:normal;color:var(--gold)}
 <script>
 (function(){
   var P='77014424108', BASE="Здравствуйте! У меня вопрос по наследству.", K1="Прошло", K2="Также интересует";
+  var CODE=(new URLSearchParams(location.search).get('c')||'').replace(/[^a-z0-9]/gi,'').slice(0,6).toUpperCase();
   var s=document.querySelector('[data-single]'), m=document.querySelector('[data-multi]'), a=document.getElementById('cta');
   function val(box){return [].slice.call(box.querySelectorAll('.chip[aria-pressed="true"]')).map(function(b){return b.dataset.v})}
   function upd(){
@@ -121,6 +122,7 @@ h1 em{font-style:normal;color:var(--gold)}
     if(v1.length) t+='\n'+K1+': '+v1[0]+'.';
     if(v2.length) t+='\n'+K2+': '+v2.join(', ').toLowerCase()+'.';
     t+='\nХочу консультацию юриста.';
+    if(CODE) t+='\n(код '+CODE+')';
     a.href='https://wa.me/'+P+'?text='+encodeURIComponent(t);
   }
   s.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;
