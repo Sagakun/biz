@@ -81,6 +81,16 @@ h1 em{font-style:normal;color:var(--gold)}
   .who img{width:44px;height:44px}
 }
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1185830893839756');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1185830893839756&ev=PageView&noscript=1" alt=""></noscript>
 </head>
 <body>
 <main class="wrap">
@@ -132,6 +142,18 @@ h1 em{font-style:normal;color:var(--gold)}
   m.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;
     b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');upd();});
   upd();
+})();
+</script>
+<script>
+(function(){
+  var page=(location.pathname.match(/law-assist\/([a-z]+)/)||[])[1]||'root';
+  var code=(new URLSearchParams(location.search).get('c')||'').replace(/[^a-z0-9]/gi,'').slice(0,6).toUpperCase();
+  function ev(name,std,extra){if(!window.fbq)return;var p={content_name:page,creative:code};for(var k in extra)p[k]=extra[k];fbq(std?'track':'trackCustom',name,p);}
+  var cta=document.getElementById('cta');
+  if(cta)cta.addEventListener('click',function(){ev('Contact',true,{});});
+  var chosen=false;
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.chip');if(b){ev('ChipClick',false,{option:b.dataset.v||''});if(!chosen){chosen=true;ev('ViewContent',true,{});}}});
+  setTimeout(function(){ev('Stayed15s',false,{});},15000);
 })();
 </script>
 </body>
